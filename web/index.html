@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aello</title>
+<link rel="stylesheet" href="style.css">
+<h1>Aello</h1><p id="msg" role="status"></p>
+<section id="auth" hidden>
+  <input id="email" type="email" placeholder="Email"> <input id="pw" type="password" placeholder="Password">
+  <button id="in">Sign in</button> <button id="up">Create account</button>
+</section>
+<main id="app" hidden>
+  <section><h2>Blocked websites</h2><input id="site" placeholder="youtube.com"> <button id="add">Block site</button><ul id="sites"></ul></section>
+  <section><h2>Study materials</h2><p>PDF, DOCX or TXT, up to 10 MB.</p><input id="file" type="file" accept=".pdf,.docx,.txt"><ul id="files"></ul></section>
+  <button id="out">Sign out</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb = supabase.createClient(AELLO.url, AELLO.key), $ = id => document.getElementById(id);
+const say = t => $("msg").textContent = t || "";
+const ok = r => { if (r.error) { say(r.error.message); throw r.error; } return r.data; };
+function list(el, rows, label, remove) {
+  el.replaceChildren(...rows.map(r => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.textContent = "Remove"; b.onclick = async () => { await remove(r); load(); };
+    li.append(r[label], b); return li;
+  }));
+}
+async function load() {
+  list($("sites"), ok(await sb.from("blocked_sites").select().order("domain")), "domain",
+    async r => ok(await sb.from("blocked_sites").delete().eq("id", r.id)));
+  list($("files"), ok(await sb.from("materials").select().order("created_at")), "name", async r => {
+    ok(await sb.storage.from("materials").remove([r.path])); ok(await sb.from("materials").delete().eq("id", r.id)); });
+}
+const creds = () => ({ email: $("email").value, password: $("pw").value });
+$("in").onclick = async () => { say(); ok(await sb.auth.signInWithPassword(creds())); };
+$("up").onclick = async () => { const d = ok(await sb.auth.signUp({ ...creds(), options: { emailRedirectTo: location.origin } }));
+  if (!d.session) say("Check your email to confirm your account."); };
+$("out").onclick = () => sb.auth.signOut();
+$("add").onclick = async () => {
+  let d; try { const v = $("site").value.trim(); d = new URL(v.includes("://") ? v : "https://" + v).hostname.replace(/^www\./, ""); } catch {}
+  if (!d || !d.includes(".")) return say("Enter a website like youtube.com.");
+  say(); ok(await sb.from("blocked_sites").insert({ domain: d })); $("site").value = ""; load();
+};
+$("file").onchange = async () => {
+  const f = $("file").files[0]; if (!f) return;
+  const { data } = await sb.auth.getUser(), path = data.user.id + "/" + crypto.randomUUID();
+  say("Uploading…"); ok(await sb.storage.from("materials").upload(path, f));
+  ok(await sb.from("materials").insert({ name: f.name, path })); $("file").value = ""; say("Uploaded."); load();
+};
+sb.auth.onAuthStateChange((_, s) => { $("auth").hidden = !!s; $("app").hidden = !s; if (s) setTimeout(load); });
+</script>
