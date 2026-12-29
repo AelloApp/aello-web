@@ -97,7 +97,7 @@ function show(session) {
   $("app").hidden = !inside; $("auth").hidden = inside;
   if (inside) setTimeout(load);
 }
-$("out").onclick = async () => { await sb.auth.signOut(); $("form").reset(); setMode("in"); };
+$("out").onclick = async () => { await sb.auth.signOut({ scope: "local" }); $("form").reset(); setMode("in"); };
 $("siteForm").onsubmit = async e => {
   e.preventDefault();
   let d; try { const v = $("site").value.trim(); d = new URL(v.includes("://") ? v : "https://" + v).hostname.replace(/^www\./, ""); } catch {}
