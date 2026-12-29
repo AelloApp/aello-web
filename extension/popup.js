@@ -16,6 +16,11 @@ async function check() {
   await chrome.runtime.sendMessage("tick");
   await show(note);
 }
+chrome.storage.local.get("showCountdown").then(s => { $("countdown").checked = !!s.showCountdown; });
+$("countdown").onchange = async () => {
+  await chrome.storage.local.set({ showCountdown: $("countdown").checked });
+  await chrome.runtime.sendMessage("tick");
+};
 $("go").onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("block.html?start=1") });
 $("out").onclick = async () => { await signOut(); await show(); };
 $("in").onclick = async () => {
