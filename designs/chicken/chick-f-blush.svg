@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Blush chick">
+  <g fill="none" stroke="#D9822B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 101v8M46 109l-7 3M46 109l7 3"/>
+    <path d="M74 101v8M74 109l-7 3M74 109l7 3"/>
+  </g>
+  <path d="M24 64c-11 2-15 14-9 22 4 5 10 4 14 1z" fill="#C9A85C"/>
+  <path d="M96 64c11 2 15 14 9 22-4 5-10 4-14 1z" fill="#C9A85C"/>
+  <g fill="#D9B863">
+    <ellipse cx="53" cy="20" rx="5" ry="9" transform="rotate(-22 53 20)"/>
+    <ellipse cx="60" cy="17" rx="5" ry="9"/>
+    <ellipse cx="67" cy="20" rx="5" ry="9" transform="rotate(22 67 20)"/>
+  </g>
+  <circle cx="60" cy="47" r="29" fill="#E8CD87"/>
+  <ellipse cx="60" cy="80" rx="34" ry="26" fill="#E8CD87"/>
+  <ellipse cx="60" cy="85" rx="23" ry="17" fill="#FBF1DC"/>
+  <circle cx="49" cy="49" r="5.5" fill="#231A10"/><circle cx="71" cy="49" r="5.5" fill="#231A10"/>
+  <circle cx="51" cy="47" r="1.8" fill="#fff"/><circle cx="73" cy="47" r="1.8" fill="#fff"/>
+  <path d="M55 56q5-4 10 0l-5 7z" fill="#E8932E" stroke="#D9822B" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="35" cy="58" rx="6" ry="4" fill="#EFA588" opacity=".65"/>
+  <ellipse cx="85" cy="58" rx="6" ry="4" fill="#EFA588" opacity=".65"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dot chick">
+  <g fill="none" stroke="#D9822B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 101v8M47 109l-5 2M47 109l5 2"/>
+    <path d="M73 101v8M73 109l-5 2M73 109l5 2"/>
+  </g>
+  <ellipse cx="19" cy="68" rx="9" ry="16" transform="rotate(20 19 68)" fill="#C9A85C"/>
+  <ellipse cx="101" cy="68" rx="9" ry="16" transform="rotate(-20 101 68)" fill="#C9A85C"/>
+  <g fill="#D9B863">
+    <circle cx="52" cy="28" r="5"/><circle cx="60" cy="23" r="5"/><circle cx="68" cy="28" r="5"/>
+  </g>
+  <circle cx="60" cy="65" r="39" fill="#E8CD87"/>
+  <circle cx="49" cy="58" r="4.5" fill="#231A10"/><circle cx="71" cy="58" r="4.5" fill="#231A10"/>
+  <circle cx="50.5" cy="56.5" r="1.5" fill="#fff"/><circle cx="72.5" cy="56.5" r="1.5" fill="#fff"/>
+  <path d="M56 64h8l-4 6z" fill="#E8932E" stroke="#D9822B" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

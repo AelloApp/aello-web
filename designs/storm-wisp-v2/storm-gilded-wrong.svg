@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wrong" viewBox="0 0 200 230" role="img" aria-label="Storm wisp">
+<style>
+  .bolt,.rain,.face-right,.face-wrong,.rain-tint{display:none}
+  .right .bolt,.right .face-right{display:inline}
+  .right .face-idle{display:none}
+  .wrong .rain,.wrong .face-wrong,.wrong .rain-tint{display:inline}
+  .wrong .face-idle{display:none}
+  .wrong .tornado{filter:saturate(.55) brightness(.9)}
+</style>
+<defs>
+  <g id="cloud-shape">
+    <circle cx="61" cy="67" r="19"/>
+    <circle cx="77" cy="48" r="18"/>
+    <circle cx="97" cy="36" r="18"/>
+    <circle cx="118" cy="33" r="19"/>
+    <circle cx="138" cy="42" r="17"/>
+    <circle cx="149" cy="59" r="15"/>
+    <circle cx="147" cy="79" r="17"/>
+    <circle cx="42" cy="95" r="16"/>
+    <circle cx="26" cy="104" r="12"/>
+    <circle cx="162" cy="97" r="15"/>
+    <circle cx="176" cy="106" r="10"/>
+    <ellipse cx="102" cy="99" rx="62" ry="20"/>
+    <circle cx="70" cy="112" r="8"/>
+    <circle cx="132" cy="113" r="8"/>
+  </g></defs>
+<g transform="translate(0,26)">
+  <g class="tornado">
+    <g stroke="#241B13" stroke-width="5" stroke-linejoin="round">
+      <path d="M58 104 C72 97 126 96 142 105 C151 110 149 121 138 125 C126 130 111 127 99 129 C84 132 64 129 55 121 C49 116 51 108 58 104 Z" fill="#6C5842"/>
+      <path d="M68 122 C82 116 119 116 133 123 C143 127 141 137 131 141 C118 146 104 141 92 143 C78 146 63 142 60 134 C57 129 61 125 68 122 Z" fill="#5A4835"/>
+      <path d="M78 138 C90 133 112 133 123 139 C131 143 129 152 120 155 C110 159 99 155 91 157 C81 160 70 155 68 149 C66 144 71 141 78 138 Z" fill="#4B3A2A"/>
+      <path d="M85 153 C94 149 108 149 116 154 C123 158 121 166 113 169 C105 172 97 169 90 170 C82 172 75 167 74 161 C73 157 79 155 85 153 Z" fill="#3F3023"/>
+      <path d="M88 166 C96 173 95 184 83 191 C93 191 102 184 104 174 C105 169 100 164 93 164 Z" fill="#34271C"/>
+    </g>
+    <path d="M63 111 C76 104 96 102 114 104 C99 105 80 108 68 116 Z" fill="#9A8162"/>
+    <path d="M132 110 C142 112 146 117 139 122 C135 124 129 124 126 123 C132 120 134 116 132 110 Z" fill="#2B2118" opacity=".35"/>
+    <path d="M73 129 C86 124 104 123 118 125 C104 126 86 129 77 136 Z" fill="#887053"/>
+    <path d="M123 128 C135 130 137 136 130 139 C126 140 121 140 118 139 C124 136 126 132 123 128 Z" fill="#2B2118" opacity=".35"/>
+    <path d="M82 144 C92 140 104 140 112 142 C102 143 91 145 85 150 Z" fill="#755F46"/>
+    <path d="M115 145 C124 147 126 152 119 155 C115 156 111 155 109 154 C114 152 116 149 115 145 Z" fill="#2B2118" opacity=".35"/>
+    <path d="M88 159 C95 156 103 156 108 158 C101 159 94 161 90 165 Z" fill="#65513C"/>
+    <path d="M94 172 C97 179 94 185 88 188 C93 184 94 179 92 173 Z" fill="#574533"/>
+  </g>
+
+  <!-- single continuous lightning bolt running down the tornado (right answer); tucked under the cloud so it emerges from it and can slide down as one piece -->
+  <g class="bolt">
+    <path d="M95 104 L108 104 L108 139 L124 139 L92 198 L99 152 L82 152 Z" fill="#FFD44D" stroke="#241B13" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+
+  <use href="#cloud-shape" fill="#2B2118" stroke="#2B2118" stroke-width="9" stroke-linejoin="round"/>
+  <use href="#cloud-shape" fill="#F8F1E1"/>
+  <g>
+    <circle cx="139" cy="50" r="23" fill="#E7DAC3"/>
+    <circle cx="143" cy="38" r="13" fill="#D5C4A8"/>
+    <ellipse cx="146" cy="82" rx="20" ry="24" fill="#D0BC9B"/>
+    <ellipse cx="128" cy="106" rx="34" ry="17" fill="#C6B18E"/>
+    <ellipse cx="66" cy="108" rx="32" ry="15" fill="#D5C5A8"/>
+    <circle cx="40" cy="98" r="16" fill="#CCB997"/>
+    <circle cx="161" cy="101" r="14" fill="#C2AD89"/>
+    <ellipse cx="150" cy="67" rx="12" ry="18" fill="#B8A27D"/>
+
+    <circle cx="151" cy="81" r="15" fill="#A48D69"/>
+    <ellipse cx="141" cy="105" rx="22" ry="13" fill="#99825F"/>
+    <ellipse cx="91" cy="112" rx="37" ry="10" fill="#AC9571"/>
+    <circle cx="30" cy="104" r="10" fill="#A7906D"/>
+    <circle cx="169" cy="107" r="8" fill="#937C5A"/>
+
+    <ellipse cx="149" cy="103" rx="12" ry="8" fill="#877150"/>
+    <ellipse cx="110" cy="114" rx="27" ry="7" fill="#8E7856"/>
+    <circle cx="57" cy="110" r="9" fill="#927C5A"/>
+    <circle cx="41" cy="106" r="7" fill="#9A8360"/>
+
+    <circle cx="109" cy="59" r="20" fill="#E5D8C1"/>
+    <circle cx="78" cy="66" r="16" fill="#EDE1CC"/>
+    <circle cx="127" cy="89" r="16" fill="#D1BD9C"/>
+    <circle cx="76" cy="89" r="18" fill="#CDB996"/>
+    <circle cx="62" cy="98" r="12" fill="#DFD0B5"/>
+    <circle cx="130" cy="58" r="11" fill="#EDE1CC"/>
+
+    <circle cx="78" cy="49" r="13" fill="#FFFBF2"/>
+    <circle cx="98" cy="37" r="15" fill="#FFFDF7"/>
+    <circle cx="118" cy="33" r="14" fill="#FFFBF2"/>
+    <circle cx="63" cy="67" r="13" fill="#FFFDF7"/>
+    <circle cx="94" cy="59" r="14" fill="#FFF9EE"/>
+    <circle cx="139" cy="42" r="9" fill="#F2E6CF"/>
+    <circle cx="84" cy="80" r="17" fill="#FFFDF7"/>
+    <circle cx="116" cy="80" r="17" fill="#FFFDF7"/>
+    <ellipse cx="100" cy="86" rx="26" ry="15" fill="#FFFDF7"/>
+  </g>
+  <use href="#cloud-shape" class="rain-tint" fill="#486987" opacity=".26"/>
+  
+  <g class="face-idle">
+    <ellipse cx="87" cy="78" rx="4.5" ry="5.5" fill="#2B2118"/><ellipse cx="113" cy="78" rx="4.5" ry="5.5" fill="#2B2118"/>
+    <circle cx="88.5" cy="76" r="1.6" fill="#fff"/><circle cx="114.5" cy="76" r="1.6" fill="#fff"/>
+    <path d="M95 88q5 4 10 0" fill="none" stroke="#2B2118" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g class="face-right">
+    <path d="M81 79q6-7 12 0M107 79q6-7 12 0" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round"/>
+    <path d="M93 87q7 7 14 0" fill="none" stroke="#2B2118" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g class="face-wrong">
+    <path d="M80 75q6-3 11-5M120 75q-6-3-11-5" fill="none" stroke="#2B2118" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="87" cy="80" rx="3.8" ry="4.2" fill="#2B2118"/><ellipse cx="113" cy="80" rx="3.8" ry="4.2" fill="#2B2118"/>
+    <path d="M94 90q6-5 12 0" fill="none" stroke="#2B2118" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M77 84c-3 5-3.5 7.5-1 9.5 2.5 1.5 5.5-.5 5-3.5-.3-2-1.5-3.7-4-6z" fill="#6FC0EE" stroke="#2B2118" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- normal rain falling straight down from the cloud through the tornado, splashing into a small pool (wrong answer) -->
+  <g class="rain">
+    <!-- pool under the tornado tail -->
+    <ellipse cx="98" cy="196" rx="26" ry="5.2" fill="#6FC0EE" stroke="#241B13" stroke-width="2.5"/>
+    <ellipse cx="87" cy="194.6" rx="7.5" ry="1.5" fill="#B9E6FB" opacity=".85"/>
+    <!-- raindrops -->
+    <path d="M64 124C62.3 127.2 59.8 129.4 59.8 132.2A4.2 4.2 0 0 0 68.2 132.2C68.2 129.4 65.7 127.2 64 124Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M89 131C87.3 134.2 84.8 136.4 84.8 139.2A4.2 4.2 0 0 0 93.2 139.2C93.2 136.4 90.7 134.2 89 131Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M116 124C114.4 127.1 112 129.1 112 131.7A4 4 0 0 0 120 131.7C120 129.1 117.6 127.1 116 124Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M141 129C139.5 131.9 137.3 133.8 137.3 136.3A3.7 3.7 0 0 0 144.7 136.3C144.7 133.8 142.5 131.9 141 129Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M73 151C71.3 154.2 68.8 156.4 68.8 159.2A4.2 4.2 0 0 0 77.2 159.2C77.2 156.4 74.7 154.2 73 151Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M101 146C99.4 149.1 97 151.1 97 153.7A4 4 0 0 0 105 153.7C105 151.1 102.6 149.1 101 146Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M128 152C126.3 155.2 123.8 157.4 123.8 160.2A4.2 4.2 0 0 0 132.2 160.2C132.2 157.4 129.7 155.2 128 152Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M63 172C61.5 174.9 59.3 176.8 59.3 179.3A3.7 3.7 0 0 0 66.7 179.3C66.7 176.8 64.5 174.9 63 172Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M87 167C85.4 170.1 83 172.1 83 174.7A4 4 0 0 0 91 174.7C91 172.1 88.6 170.1 87 167Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M116 172C114.4 175.1 112 177.1 112 179.7A4 4 0 0 0 120 179.7C120 177.1 117.6 175.1 116 172Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M139 168C137.5 170.8 135.4 172.7 135.4 175.1A3.6 3.6 0 0 0 142.6 175.1C142.6 172.7 140.5 170.8 139 168Z" fill="#6FC0EE" stroke="#241B13" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- little splash where a drop hits the pool -->
+    <g fill="none" stroke="#CFEFFC" stroke-width="2" stroke-linecap="round">
+      <path d="M92 193q-2-3.5-5-4.8M97 192v-4.5M102 193q2-3.5 5-4.8"/>
+    </g>
+    <circle cx="86.5" cy="185.5" r="1.9" fill="#6FC0EE" stroke="#241B13" stroke-width="1.4"/>
+    <circle cx="107.5" cy="185.5" r="1.9" fill="#6FC0EE" stroke="#241B13" stroke-width="1.4"/>
+  </g>
+</g>
+</svg>

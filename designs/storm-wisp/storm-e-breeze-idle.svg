@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="idle" viewBox="0 0 140 150" role="img" aria-label="Storm wisp">
+<style>
+  .spark,.rain,.face-right,.face-wrong{display:none}
+  .right .spark,.right .face-right{display:inline}
+  .right .face-idle{display:none}
+  .wrong .rain,.wrong .face-wrong{display:inline}
+  .wrong .face-idle{display:none}
+
+  .cloud-body{fill:#EFF4F6}
+  .cloud-tail{stroke:#EFF4F6}
+  .wrong .cloud-body{fill:#B5C6D0}
+  .wrong .cloud-tail{stroke:#B5C6D0}
+  .band-1{stroke:#7FA6B8}.band-2{stroke:#5F8CA0}.band-3{stroke:#456F86}
+  .wrong .band-1{stroke:#6F8FA3}.wrong .band-2{stroke:#587B90}.wrong .band-3{stroke:#47697D}
+  .wind{stroke:#7FA6B8}
+</style>
+<g fill="none" stroke-linecap="round" transform="rotate(-7 70 110)">
+  <path class="band-1" d="M43 95q27-9 54 0" stroke-width="8"/>
+  <path class="band-2" d="M50 109q20-6 40 0" stroke-width="7"/>
+  <path class="band-3" d="M58 122q12-4 24 0" stroke-width="6"/>
+  <path class="band-3" d="M66 133q4 1 8 0" stroke-width="5"/>
+</g>
+<g class="wind" fill="none" stroke-width="3" stroke-linecap="round" opacity=".55">
+  <path d="M32 101q-5 5 0 10"/><path d="M108 97q5 5 1 10"/>
+</g>
+<path class="cloud-tail" d="M98 73q14 4 20-4 4-6-2-9-5-2-8 3" fill="none" stroke-width="6" stroke-linecap="round"/>
+<g class="cloud-body">
+  <circle cx="68" cy="55" r="23"/>
+  <circle cx="46" cy="66" r="15"/>
+  <circle cx="90" cy="66" r="15"/>
+  <rect x="33" y="58" width="72" height="24" rx="12"/>
+</g>
+<g class="face-idle">
+  <circle cx="57" cy="60" r="4.5" fill="#20313D"/><circle cx="81" cy="60" r="4.5" fill="#20313D"/>
+  <circle cx="58.5" cy="58.5" r="1.5" fill="#fff"/><circle cx="82.5" cy="58.5" r="1.5" fill="#fff"/>
+  <path d="M65 67q5 4 10 0" fill="none" stroke="#20313D" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="43" cy="66" r="3.8" fill="#EFA588" opacity=".5"/><circle cx="95" cy="66" r="3.8" fill="#EFA588" opacity=".5"/>
+</g>
+<g class="face-right">
+  <path d="M53 61q5-6 10 0M77 61q5-6 10 0" fill="none" stroke="#20313D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 66q6 6 12 0" fill="none" stroke="#20313D" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="43" cy="66" r="3.8" fill="#EFA588" opacity=".6"/><circle cx="95" cy="66" r="3.8" fill="#EFA588" opacity=".6"/>
+</g>
+<g class="face-wrong">
+  <g fill="none" stroke="#20313D" stroke-width="2.5" stroke-linecap="round"><path d="M52 58q5-3 10-4"/><path d="M88 58q-5-3-10-4"/></g>
+  <circle cx="58" cy="62" r="4" fill="#20313D"/><circle cx="80" cy="62" r="4" fill="#20313D"/>
+  <path d="M63 71q6-5 12 0" fill="none" stroke="#20313D" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M55 67q-2 4 0 6 2-2 0-6z" fill="#7FC3EA"/>
+</g>
+<g class="spark">
+  <path d="M103 9l3.2 8.8 8.8 3.2-8.8 3.2L103 33l-3.2-8.8L91 21l8.8-3.2z" fill="#FFD25E" stroke="#E8A93A" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M118 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFE69A"/>
+  <circle cx="88" cy="13" r="2.2" fill="#FFE69A"/>
+</g>
+
+  <g class="rain">
+    <g fill="#7F97A8">
+      <circle cx="70" cy="19" r="9"/><circle cx="60" cy="23" r="6.5"/><circle cx="80" cy="23" r="6.5"/>
+      <rect x="56" y="19" width="28" height="10" rx="5"/>
+    </g>
+    <g fill="#7FC3EA">
+      <path d="M60 28l-2 4.8a2.2 2.2 0 0 0 4.4 0z"/>
+      <path d="M70 27l-2.3 5.5a2.5 2.5 0 0 0 5 0z"/>
+      <path d="M80 28l-2 4.8a2.2 2.2 0 0 0 4.4 0z"/>
+    </g>
+    <g fill="none" stroke="#9BD3F0" stroke-width="1.8" stroke-linecap="round">
+      <path d="M55 37q-3-2-5-1M55 37q3-2 5-1M85 37q-3-2-5-1M85 37q3-2 5-1"/>
+    </g>
+  </g>
+</svg>

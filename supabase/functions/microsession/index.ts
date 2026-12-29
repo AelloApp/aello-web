@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
     const token = req.headers.get("Authorization")?.replace("Bearer ", "") ?? "";
     const uid = (await db.auth.getUser(token)).data.user?.id;
     if (!uid) return json({ error: "Sign in again." }, 401);
-    const { action, id, choice } = await req.json();
+    const { action, id, choice, have = [] } = await req.json();
     let correct = check(await db.from("progress").select("correct").eq("user_id", uid).maybeSingle())?.correct ?? 0;
     if (action === "answer") {
       // Marking used in the same statement stops one question counting twice.
@@ -58,11 +58,17 @@ Deno.serve(async (req) => {
       check(await db.from("progress").upsert({ user_id: uid, correct: unlocked ? 0 : correct }));
       return json({ right, answer: q.answer, correct, unlocked });
     }
-    const next = async () => check(await db.from("questions").select("id,question,options")
-      .eq("user_id", uid).eq("used", false).limit(1).maybeSingle());
-    let q = await next();
-    if (!q) { await generate(uid); q = await next(); }
-    return json({ ...q, correct });
+    // Return unused questions the client does not hold yet; generate a batch if there are none.
+    const ids = have.filter((x: string) => /^[0-9a-f-]{36}$/.test(x));
+    const unseen = async () => {
+      let query = db.from("questions").select("id,question,options,answer").eq("user_id", uid).eq("used", false);
+      if (ids.length) query = query.not("id", "in", `(${ids.join(",")})`);
+      return check(await query.limit(10))!;
+    };
+    let qs = await unseen();
+    if (!qs.length) { await generate(uid); qs = await unseen(); }
+    // The first question is also spread at the top level so an older extension keeps working.
+    return json({ ...qs[0], questions: qs, correct });
   } catch (e) {
     console.error(e);
     return json({ error: (e as Error).message }, 500);

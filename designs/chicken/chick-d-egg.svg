@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Egg chick">
+  <g fill="none" stroke="#D9822B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 101v8M45 109l-7 3M45 109l7 3"/>
+    <path d="M75 101v8M75 109l-7 3M75 109l7 3"/>
+  </g>
+  <ellipse cx="21" cy="69" rx="10" ry="17" transform="rotate(20 21 69)" fill="#E2C47A"/>
+  <ellipse cx="99" cy="69" rx="10" ry="17" transform="rotate(-20 99 69)" fill="#E2C47A"/>
+  <g fill="#E2C47A">
+    <ellipse cx="54" cy="24" rx="6" ry="9" transform="rotate(-25 54 24)"/>
+    <ellipse cx="66" cy="24" rx="6" ry="9" transform="rotate(25 66 24)"/>
+    <ellipse cx="60" cy="20" rx="5" ry="9"/>
+  </g>
+  <path d="M60 26C78 26 94 45 94 67c0 20-15 34-34 34S26 87 26 67C26 45 42 26 60 26Z" fill="#F7EBD2"/>
+  <circle cx="48" cy="59" r="5.5" fill="#231A10"/><circle cx="72" cy="59" r="5.5" fill="#231A10"/>
+  <circle cx="50" cy="57" r="1.8" fill="#fff"/><circle cx="74" cy="57" r="1.8" fill="#fff"/>
+  <path d="M54 64q6-4 12 0l-6 8z" fill="#E8932E" stroke="#D9822B" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="39" cy="69" r="4" fill="#EFA588" opacity=".6"/><circle cx="81" cy="69" r="4" fill="#EFA588" opacity=".6"/>
+</svg>
