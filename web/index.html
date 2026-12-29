@@ -22,6 +22,11 @@
   <div class="top"><h1>Aello</h1><button id="out">Sign out</button></div>
   <p class="msg" id="msg" role="status"></p>
   <section class="card"><h2>Blocked websites</h2><form class="row" id="siteForm"><input id="site" placeholder="youtube.com" aria-label="Website to block"><button>Block site</button></form><ul id="sites"></ul></section>
+  <section class="card"><h2>Question settings</h2>
+    <label class="toggle">Repeat questions I got wrong <input id="repeat" type="checkbox" role="switch" class="switch"></label>
+    <label for="custom">Custom instructions for your questions</label>
+    <textarea id="custom" rows="3" maxlength="1000" placeholder="Only quiz me on lists 21 to 25"></textarea>
+    <button id="saveCustom">Save instructions</button></section>
   <section class="card"><h2>Study materials</h2><p class="sub">PDF, DOCX or TXT, up to 10 MB.</p><input id="file" type="file" accept=".pdf,.docx,.txt" aria-label="Upload study material"><ul id="files"></ul></section>
   <p style="text-align:center"><a href="privacy.html" style="color:#C9A85C">Privacy policy</a></p>
 </main>
@@ -88,7 +93,15 @@ function list(el, rows, label, remove) {
     li.append(r[label], b); return li;
   }));
 }
+async function saveSettings(change, done) {
+  const user_id = (await sb.auth.getSession()).data.session.user.id;
+  ok(await sb.from("settings").upsert({ user_id, ...change })); say(done);
+}
+$("repeat").onchange = () => saveSettings({ repeat_wrong: $("repeat").checked }, "Saved.");
+$("saveCustom").onclick = () => saveSettings({ instructions: $("custom").value.trim() }, "Instructions saved.");
 async function load() {
+  const saved = ok(await sb.from("settings").select().maybeSingle());
+  $("repeat").checked = !!saved?.repeat_wrong; $("custom").value = saved?.instructions ?? "";
   list($("sites"), ok(await sb.from("blocked_sites").select().order("domain")), "domain",
     async r => ok(await sb.from("blocked_sites").delete().eq("id", r.id)));
   list($("files"), ok(await sb.from("materials").select().order("created_at")), "name", async r => {

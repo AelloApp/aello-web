@@ -11,3 +11,8 @@ button.wrong{background:#9B2F2F;border-color:#E87A7A;color:#fff}
 button:focus-visible,input:focus-visible{outline:2px solid #E2C47A}
 li{display:flex;justify-content:space-between;align-items:center;gap:1rem;overflow-wrap:anywhere}ul{padding:0}
 [hidden]{display:none}
+.toggle{display:flex;align-items:center;gap:.75rem;justify-content:space-between;cursor:pointer}
+input.switch{appearance:none;flex:none;width:44px;height:24px;margin:0;padding:0;border:1px solid #C9A85C88;border-radius:999px;background:#2A2517;position:relative;cursor:pointer}
+input.switch::before{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#E2C47A;transition:translate .2s}
+input.switch:checked{background:#C9A85C}
+input.switch:checked::before{translate:20px 0;background:#0E0E0E}
