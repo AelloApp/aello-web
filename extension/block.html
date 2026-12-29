@@ -10,6 +10,17 @@
   #mascot.sad .rain,#mascot.sad .face-wrong,#mascot.sad .rain-tint{display:inline}
   #mascot.sad .face-idle{display:none}
   #mascot.sad .tornado{filter:saturate(.55) brightness(.9)}
+  #mascot .tornado .tier > g[clip-path] > path:first-child{fill:#C4AE89}
+  #mascot .tornado .swirl > path:nth-child(odd){fill:#DCC9A8}
+  #mascot .tornado .swirl > path:nth-child(even){fill:#665339;opacity:.22}
+  #mascot .tornado .tier5 > path:first-child{fill:#B49A70}
+  #mascot .tornado .tier5 > path:nth-child(2){fill:#D1B88D}
+  #mascot .wind-orbit-back{opacity:.42}
+  #mascot .wind-orbit-front{opacity:.92}
+  #mascot.sad .wind-orbit-back{stroke:#665339;opacity:.75}
+  #mascot.sad .wind-orbit-front{stroke:#8A704A;opacity:.9}
+  #mascot .wind-gust.outer{stroke-dasharray:12px 100px;animation:windOuter 1.8s linear infinite}
+  #mascot .wind-gust.inner{stroke-dasharray:8px 65px;animation:windInner 1.35s linear -.5s infinite}
   #mascot .swirl{animation:tornadoSpin var(--t,1s) linear infinite}
   #mascot .s1{--t:1.15s;--p:-96px}#mascot .s2{--t:1s;--p:-84px}#mascot .s3{--t:.82s;--p:-68px}#mascot .s4{--t:.66s;--p:-54px}
   #mascot .tier5{transform-box:fill-box;transform-origin:50% 0%;animation:tailSway 2.2s ease-in-out infinite}
@@ -29,6 +40,8 @@
   @keyframes bob{50%{transform:translateY(-6px)}}
   @keyframes tailSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
   @keyframes tornadoSpin{to{transform:translateX(var(--p))}}
+  @keyframes windOuter{to{stroke-dashoffset:-112px}}
+  @keyframes windInner{to{stroke-dashoffset:-73px}}
   @keyframes boltSweep{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
   @keyframes boltFlash{
     0%,55%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,214,90,0));transform:scale(1)}
@@ -98,7 +111,11 @@
   </defs>
   <g class="wisp-bob">
     <g transform="translate(0,26)">
-      <g class="tornado">
+      <g class="tornado" transform="translate(100 0) scale(1.215 1) translate(-100 0)">
+      <g class="wind-orbit-back" fill="none" stroke="#C4AE89" stroke-width="2.2" stroke-linecap="round">
+        <path class="wind-gust outer" pathLength="112" d="M49 134 A51 10 0 0 1 151 134"/>
+        <path class="wind-gust inner" pathLength="73" d="M68 153 A32 7 0 0 1 132 153"/>
+      </g>
       <g class="tier">
         <g clip-path="url(#wisp-t1)">
           <path d="M58 104 C72 97 126 96 142 105 C151 110 149 121 138 125 C126 130 111 127 99 129 C84 132 64 129 55 121 C49 116 51 108 58 104 Z" fill="#6C5842"/>
@@ -130,6 +147,10 @@
       <g class="tier5">
         <path d="M88 166 C96 173 95 184 83 191 C93 191 102 184 104 174 C105 169 100 164 93 164 Z" fill="#34271C" stroke="#241B13" stroke-width="5" stroke-linejoin="round"/>
         <path d="M94 172 C97 179 94 185 88 188 C93 184 94 179 92 173 Z" fill="#574533"/>
+      </g>
+      <g class="wind-orbit-front" fill="none" stroke="#F0D58F" stroke-width="2.8" stroke-linecap="round">
+        <path class="wind-gust outer" pathLength="112" d="M151 134 A51 10 0 0 1 49 134"/>
+        <path class="wind-gust inner" pathLength="73" d="M132 153 A32 7 0 0 1 68 153"/>
       </g>
       </g>
 
