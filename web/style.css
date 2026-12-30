@@ -41,4 +41,4 @@ select{font:inherit;flex:1;min-width:0;padding:.55rem;background:#0E0E0E;color:i
 .flashcard.back{border-color:#E2C47A;color:#E2C47A}
 .flashcard:hover:not(:disabled){color:#0E0E0E}
 .center{justify-content:center;align-items:center}
-#files li{flex-wrap:wrap}.own{display:flex;gap:.6rem;width:100%;align-items:center}.own textarea{margin:0;font-size:1rem}
+#files li{flex-wrap:wrap}.own{display:flex;gap:.6rem;width:100%;align-items:center}.own textarea{flex:1;min-width:0;width:auto;margin:0;font-size:1rem}.own button{flex:none;white-space:nowrap}
