@@ -19,9 +19,37 @@
   <p style="text-align:center"><a href="privacy.html" style="color:#C9A85C">Privacy policy</a></p>
 </section>
 <main id="app" hidden>
-  <div class="top"><h1>Aello</h1><button id="out">Sign out</button></div>
+  <aside class="card sidebar" aria-label="Sections">
+    <div class="brand"><h1>Aello</h1><p class="brand-sub">Study first. Scroll after.</p></div>
+    <nav class="nav" aria-label="Sections">
+      <button type="button" class="nav-item" data-view="sites" aria-current="page" aria-label="Blocked websites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.4 7 9 4.1-1.6 7-4.8 7-9V6l-7-3Z"/><path d="m9.5 9.5 5 5m0-5-5 5"/></svg>
+        <span class="nav-label"><span class="long">Blocked websites</span><span class="short">Sites</span></span><span class="nav-badge" id="navSiteCount" hidden>0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="settings" aria-label="Question settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M10 17h10"/><circle cx="15" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/></svg>
+        <span class="nav-label"><span class="long">Question settings</span><span class="short">Settings</span></span>
+      </button>
+      <button type="button" class="nav-item" data-view="flashcards" aria-label="Flashcards">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="12" rx="2"/><path d="M7 4h11a2 2 0 0 1 2 2v11"/></svg>
+        <span class="nav-label"><span class="long">Flashcards</span><span class="short">Cards</span></span>
+      </button>
+      <button type="button" class="nav-item" data-view="materials" aria-label="Study materials">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+        <span class="nav-label"><span class="long">Study materials</span><span class="short">Materials</span></span><span class="nav-badge" id="navFileCount" hidden>0</span>
+      </button>
+    </nav>
+    <div class="side-foot">
+      <button type="button" id="out" class="side-out" aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>
+        <span>Sign out</span>
+      </button>
+      <a href="privacy.html" class="privacy-link">Privacy policy</a>
+    </div>
+  </aside>
+  <div class="content">
   <p class="msg" id="msg" role="status"></p>
-  <section class="card panel" id="sitesCard">
+  <section class="card panel view" data-view="sites" id="sitesCard">
     <header class="panel-head">
       <div><p class="eyebrow">Focus rules</p><h2>Blocked websites</h2><p class="sub">Sites you’ve chosen to stay away from.</p></div>
       <span class="count-pill" id="siteCount" aria-live="polite">0 blocked</span>
@@ -48,16 +76,22 @@
       <p class="sub">Add a site above and Aello will keep it out of your way while you focus.</p>
     </div>
   </section>
-  <section class="card"><h2>Question settings</h2>
+  <section class="card panel view" data-view="settings" id="settingsCard" hidden>
+    <header class="panel-head">
+      <div><p class="eyebrow">Tuning</p><h2>Question settings</h2><p class="sub">Shape how your questions and flashcards are generated.</p></div>
+    </header>
     <label class="toggle">Repeat questions I got wrong <input id="repeat" type="checkbox" role="switch" class="switch"></label>
     <label for="custom">Custom instructions for your questions</label>
     <textarea id="custom" rows="3" maxlength="1000" placeholder="Only quiz me on lists 21 to 25"></textarea>
     <button id="saveCustom">Save instructions</button></section>
-  <section class="card"><h2>Flashcards</h2>
+  <section class="card panel view" data-view="flashcards" id="flashcardsCard" hidden>
+    <header class="panel-head">
+      <div><p class="eyebrow">Practice</p><h2>Flashcards</h2><p class="sub">Study a deck from one of your materials.</p></div>
+    </header>
     <div class="row"><select id="deck" aria-label="Study material"></select><button id="study">Study</button><button id="fresh">New cards</button></div>
     <button id="card" class="flashcard" hidden></button>
     <div class="row center" id="nav" hidden><button id="prev">Previous</button><span id="count"></span><button id="nextCard">Next</button></div></section>
-  <section class="card panel" id="materialsCard">
+  <section class="card panel view" data-view="materials" id="materialsCard" hidden>
     <header class="panel-head">
       <div><p class="eyebrow">Library</p><h2>Study materials</h2><p class="sub">PDF, DOCX or TXT, up to 10 MB.</p></div>
       <span class="count-pill" id="fileCount" aria-live="polite">0 files</span>
@@ -77,7 +111,8 @@
       <p class="sub">Upload a PDF, DOCX or TXT file to turn it into flashcards and quizzes.</p>
     </div>
   </section>
-  <p style="text-align:center"><a href="privacy.html" style="color:#C9A85C">Privacy policy</a></p>
+  <p class="privacy-mobile"><a href="privacy.html">Privacy policy</a></p>
+  </div>
 </main>
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 <template id="wispTpl">
@@ -321,6 +356,8 @@ function renderSites() {
   $("sitesEmpty").hidden = siteRows.length > 0;
   noMatch($("siteNoMatch"), siteRows.length && !rows.length ? q : "", siteRows.length, v => { $("siteSearch").value = v; siteQuery = v; renderSites(); });
   $("siteCount").textContent = q ? `${rows.length} of ${siteRows.length}` : `${siteRows.length} blocked`;
+  $("navSiteCount").textContent = siteRows.length;
+  $("navSiteCount").hidden = siteRows.length === 0;
 }
 async function removeSite(r, li, btn) {
   btn.disabled = true; li.classList.add("removing");
@@ -367,6 +404,8 @@ function renderFiles() {
   $("filesEmpty").hidden = fileRows.length > 0;
   noMatch($("fileNoMatch"), fileRows.length && !rows.length ? q : "", fileRows.length, v => { $("fileSearch").value = v; fileQuery = v; renderFiles(); });
   $("fileCount").textContent = q ? `${rows.length} of ${fileRows.length}` : `${fileRows.length} ${fileRows.length === 1 ? "file" : "files"}`;
+  $("navFileCount").textContent = fileRows.length;
+  $("navFileCount").hidden = fileRows.length === 0;
   // Keep the flashcard file picker in sync with every material (not just the filtered ones).
   const chosen = $("deck").value;
   $("deck").replaceChildren(...fileRows.map(m => new Option(m.name, m.id)));
@@ -401,6 +440,7 @@ async function load() {
   $("repeat").checked = !!saved?.repeat_wrong; $("custom").value = saved?.instructions ?? "";
   siteRows = sites; fileRows = files;
   renderSites(); renderFiles();
+  revealActiveTab();
 }
 $("siteSearch").addEventListener("input", e => { siteQuery = e.target.value; renderSites(); });
 $("fileSearch").addEventListener("input", e => { fileQuery = e.target.value; renderFiles(); });
@@ -431,7 +471,7 @@ $("nextCard").onclick = () => step(1);
 function show(session) {
   const inside = !!session && !recovering;
   $("app").hidden = !inside; $("auth").hidden = inside;
-  if (inside) setTimeout(load);
+  if (inside) { revealActiveTab(); setTimeout(load); }
 }
 $("out").onclick = async () => {
   await sb.auth.signOut({ scope: "local" }); $("form").reset();
@@ -482,6 +522,39 @@ $("file").onchange = async () => {
   } catch { $("file").value = ""; return; }
   $("file").value = ""; await load();
 };
+// Sidebar navigation: one section visible at a time, remembered between visits.
+const VIEWS = ["sites", "settings", "flashcards", "materials"];
+let currentView = "";
+function setView(name) {
+  if (!VIEWS.includes(name)) name = "sites";
+  for (const v of document.querySelectorAll("#app .view")) {
+    const on = v.dataset.view === name, entering = on && v.hidden;
+    v.hidden = !on;
+    if (entering && !reduceMotion) { v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in"); }
+  }
+  for (const b of document.querySelectorAll(".nav-item")) {
+    if (b.dataset.view === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  }
+  currentView = name;
+  try { localStorage.setItem("aello.view", name); } catch {}
+  revealActiveTab();
+}
+// On the compact horizontal bar, keep the active tab in view.
+function revealActiveTab() {
+  const active = document.querySelector(".nav-item[aria-current=page]"), nav = active?.parentElement;
+  if (!active || !nav || nav.scrollWidth <= nav.clientWidth) return;
+  const nr = nav.getBoundingClientRect(), ar = active.getBoundingClientRect();
+  const delta = ar.left < nr.left ? ar.left - nr.left - 8 : ar.right > nr.right ? ar.right - nr.right + 8 : 0;
+  if (delta) nav.scrollBy({ left: delta });
+}
+for (const b of document.querySelectorAll(".nav-item")) b.onclick = () => {
+  if (b.dataset.view === currentView) return;
+  say(); setView(b.dataset.view);
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+};
+setView((() => { try { return localStorage.getItem("aello.view"); } catch { return null; } })() || "sites");
+// Web fonts change tab widths once loaded; re-center the active tab afterwards.
+if (document.fonts?.ready) document.fonts.ready.then(() => setTimeout(revealActiveTab));
 // Mount the storm-wisp mascot into each empty state (ids are prefixed so the clones don't collide).
 document.querySelectorAll("[data-mascot]").forEach((host, i) => {
   const frag = $("wispTpl").content.cloneNode(true), ids = new Map();
