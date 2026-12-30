@@ -14,8 +14,8 @@ label{display:block;margin:.8rem 0 .25rem;font-size:.95rem;color:#CFC6B2}
 input{font:inherit;width:100%;padding:.65rem .8rem;background:#0E0E0E;color:inherit;border:1px solid #C9A85C66;border-radius:12px}
 .pw{position:relative}.pw input{padding-right:4.5rem}
 .pw button{position:absolute;right:6px;top:50%;translate:0 -50%;border:0;background:none;padding:.2rem .6rem;font-size:.9rem}
-button{font:inherit;cursor:pointer;padding:.55rem 1rem;background:#181713;color:#E2C47A;border:1px solid #C9A85C88;border-radius:12px;transition:background-color .2s,color .2s,transform .15s}
-button:hover:not(:disabled){background:#E2C47A;color:#0E0E0E;transform:scale(1.03)}
+button,#file::file-selector-button{font:inherit;cursor:pointer;padding:.55rem 1rem;background:#181713;color:#E2C47A;border:1px solid #C9A85C88;border-radius:12px;transition:background-color .2s,color .2s,transform .15s}
+button:hover:not(:disabled),#file::file-selector-button:hover{background:#E2C47A;color:#0E0E0E;transform:scale(1.03)}
 button:disabled{opacity:.6;cursor:wait}
 button:focus-visible,input:focus-visible{outline:2px solid #E2C47A;outline-offset:2px}
 .tabs button{border:0;background:none}
