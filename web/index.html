@@ -103,17 +103,23 @@ async function saveSettings(change, done) {
 }
 $("repeat").onchange = () => saveSettings({ repeat_wrong: $("repeat").checked }, "Saved.");
 $("saveCustom").onclick = () => saveSettings({ instructions: $("custom").value.trim() }, "Instructions saved.");
+let loadSeq = 0;
 async function load() {
+  const seq = ++loadSeq;
   const saved = ok(await sb.from("settings").select().maybeSingle());
+  const sites = ok(await sb.from("blocked_sites").select().order("domain"));
+  const files = ok(await sb.from("materials").select().order("created_at"));
+  if (seq !== loadSeq) return;
   $("repeat").checked = !!saved?.repeat_wrong; $("custom").value = saved?.instructions ?? "";
-  list($("sites"), ok(await sb.from("blocked_sites").select().order("domain")), "domain",
+  list($("sites"), sites, "domain",
     async r => ok(await sb.from("blocked_sites").delete().eq("id", r.id)));
-  list($("files"), ok(await sb.from("materials").select().order("created_at")), "name", async r => {
+  list($("files"), files, "name", async r => {
     ok(await sb.storage.from("materials").remove([r.path])); ok(await sb.from("materials").delete().eq("id", r.id)); });
-  decorate((await sb.from("materials").select().order("created_at")).data);
+  decorate(files);
 }
 // One instructions box under each study file, plus the flashcard file picker.
 function decorate(files) {
+  [...$("files").children].forEach(li => li.querySelector(".own")?.remove());
   files.forEach((m, i) => {
     const box = document.createElement("textarea"), save = document.createElement("button"), wrap = document.createElement("div");
     box.value = m.instructions || ""; box.maxLength = 1000; box.rows = 2;
