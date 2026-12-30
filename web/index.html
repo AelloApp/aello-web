@@ -21,7 +21,33 @@
 <main id="app" hidden>
   <div class="top"><h1>Aello</h1><button id="out">Sign out</button></div>
   <p class="msg" id="msg" role="status"></p>
-  <section class="card"><h2>Blocked websites</h2><form class="row" id="siteForm"><input id="site" placeholder="youtube.com" aria-label="Website to block"><button>Block site</button></form><ul id="sites"></ul></section>
+  <section class="card panel" id="sitesCard">
+    <header class="panel-head">
+      <div><p class="eyebrow">Focus rules</p><h2>Blocked websites</h2><p class="sub">Sites you’ve chosen to stay away from.</p></div>
+      <span class="count-pill" id="siteCount" aria-live="polite">0 blocked</span>
+    </header>
+    <form class="add-row" id="siteForm" novalidate>
+      <div class="field">
+        <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z"/></svg>
+        <input id="site" placeholder="youtube.com" aria-label="Website to block" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="siteErr">
+      </div>
+      <button class="btn-primary" id="blockBtn" disabled>Block site</button>
+    </form>
+    <p class="field-msg" id="siteErr" role="alert" hidden></p>
+    <div class="list-tools" id="siteTools" hidden>
+      <div class="field field-sm">
+        <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="siteSearch" type="search" placeholder="Search blocked sites" aria-label="Search blocked sites" autocomplete="off">
+      </div>
+    </div>
+    <ul id="sites" class="item-list"></ul>
+    <p class="no-match" id="siteNoMatch" hidden></p>
+    <div class="empty" id="sitesEmpty" hidden>
+      <div class="empty-mascot" data-mascot></div>
+      <p class="empty-title">Nothing blocked yet</p>
+      <p class="sub">Add a site above and Aello will keep it out of your way while you focus.</p>
+    </div>
+  </section>
   <section class="card"><h2>Question settings</h2>
     <label class="toggle">Repeat questions I got wrong <input id="repeat" type="checkbox" role="switch" class="switch"></label>
     <label for="custom">Custom instructions for your questions</label>
@@ -31,9 +57,133 @@
     <div class="row"><select id="deck" aria-label="Study material"></select><button id="study">Study</button><button id="fresh">New cards</button></div>
     <button id="card" class="flashcard" hidden></button>
     <div class="row center" id="nav" hidden><button id="prev">Previous</button><span id="count"></span><button id="nextCard">Next</button></div></section>
-  <section class="card"><h2>Study materials</h2><p class="sub">PDF, DOCX or TXT, up to 10 MB.</p><input id="file" type="file" accept=".pdf,.docx,.txt" aria-label="Upload study material"><ul id="files"></ul></section>
+  <section class="card panel" id="materialsCard">
+    <header class="panel-head">
+      <div><p class="eyebrow">Library</p><h2>Study materials</h2><p class="sub">PDF, DOCX or TXT, up to 10 MB.</p></div>
+      <span class="count-pill" id="fileCount" aria-live="polite">0 files</span>
+    </header>
+    <input id="file" type="file" accept=".pdf,.docx,.txt" aria-label="Upload study material">
+    <div class="list-tools" id="fileTools" hidden>
+      <div class="field field-sm">
+        <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="fileSearch" type="search" placeholder="Search study materials" aria-label="Search study materials" autocomplete="off">
+      </div>
+    </div>
+    <ul id="files" class="item-list item-list-files"></ul>
+    <p class="no-match" id="fileNoMatch" hidden></p>
+    <div class="empty" id="filesEmpty" hidden>
+      <div class="empty-mascot" data-mascot></div>
+      <p class="empty-title">No study materials yet</p>
+      <p class="sub">Upload a PDF, DOCX or TXT file to turn it into flashcards and quizzes.</p>
+    </div>
+  </section>
   <p style="text-align:center"><a href="privacy.html" style="color:#C9A85C">Privacy policy</a></p>
 </main>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<template id="wispTpl">
+<svg class="wisp" viewBox="26 26 148 174" aria-hidden="true">
+  <defs>
+    <g id="wisp-cloud">
+      <circle cx="61" cy="67" r="19"/><circle cx="77" cy="48" r="18"/><circle cx="97" cy="36" r="18"/>
+      <circle cx="118" cy="33" r="19"/><circle cx="138" cy="42" r="17"/><circle cx="149" cy="59" r="15"/>
+      <circle cx="147" cy="79" r="17"/><circle cx="42" cy="95" r="16"/><circle cx="26" cy="104" r="12"/>
+      <circle cx="162" cy="97" r="15"/><circle cx="176" cy="106" r="10"/><ellipse cx="102" cy="99" rx="62" ry="20"/>
+      <circle cx="70" cy="112" r="8"/><circle cx="132" cy="113" r="8"/>
+    </g>
+    <clipPath id="wisp-t1"><path d="M58 104 C72 97 126 96 142 105 C151 110 149 121 138 125 C126 130 111 127 99 129 C84 132 64 129 55 121 C49 116 51 108 58 104 Z"/></clipPath>
+    <clipPath id="wisp-t2"><path d="M68 122 C82 116 119 116 133 123 C143 127 141 137 131 141 C118 146 104 141 92 143 C78 146 63 142 60 134 C57 129 61 125 68 122 Z"/></clipPath>
+    <clipPath id="wisp-t3"><path d="M78 138 C90 133 112 133 123 139 C131 143 129 152 120 155 C110 159 99 155 91 157 C81 160 70 155 68 149 C66 144 71 141 78 138 Z"/></clipPath>
+    <clipPath id="wisp-t4"><path d="M85 153 C94 149 108 149 116 154 C123 158 121 166 113 169 C105 172 97 169 90 170 C82 172 75 167 74 161 C73 157 79 155 85 153 Z"/></clipPath>
+  </defs>
+  <g class="wisp-bob">
+    <g transform="translate(0,26)">
+      <g class="tornado" transform="translate(100 0) scale(1.215 1) translate(-100 0)">
+        <g class="wind-orbit-back" fill="none" stroke="#C4AE89" stroke-width="2.2" stroke-linecap="round">
+          <path class="wind-gust outer" pathLength="112" d="M49 134 A51 10 0 0 1 151 134"/>
+          <path class="wind-gust inner" pathLength="73" d="M68 153 A32 7 0 0 1 132 153"/>
+        </g>
+        <g class="tier">
+          <g clip-path="url(#wisp-t1)">
+            <path d="M58 104 C72 97 126 96 142 105 C151 110 149 121 138 125 C126 130 111 127 99 129 C84 132 64 129 55 121 C49 116 51 108 58 104 Z" fill="#C4AE89"/>
+            <g class="swirl s1"><path d="M63 111 C76 104 96 102 114 104 C99 105 80 108 68 116 Z" fill="#DCC9A8" transform="translate(-96 0)"/><path d="M132 110 C142 112 146 117 139 122 C135 124 129 124 126 123 C132 120 134 116 132 110 Z" fill="#665339" opacity=".22" transform="translate(-96 0)"/><path d="M63 111 C76 104 96 102 114 104 C99 105 80 108 68 116 Z" fill="#DCC9A8"/><path d="M132 110 C142 112 146 117 139 122 C135 124 129 124 126 123 C132 120 134 116 132 110 Z" fill="#665339" opacity=".22"/><path d="M63 111 C76 104 96 102 114 104 C99 105 80 108 68 116 Z" fill="#DCC9A8" transform="translate(96 0)"/><path d="M132 110 C142 112 146 117 139 122 C135 124 129 124 126 123 C132 120 134 116 132 110 Z" fill="#665339" opacity=".22" transform="translate(96 0)"/></g>
+          </g>
+          <path d="M58 104 C72 97 126 96 142 105 C151 110 149 121 138 125 C126 130 111 127 99 129 C84 132 64 129 55 121 C49 116 51 108 58 104 Z" fill="none" stroke="#241B13" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+        <g class="tier">
+          <g clip-path="url(#wisp-t2)">
+            <path d="M68 122 C82 116 119 116 133 123 C143 127 141 137 131 141 C118 146 104 141 92 143 C78 146 63 142 60 134 C57 129 61 125 68 122 Z" fill="#C4AE89"/>
+            <g class="swirl s2"><path d="M73 129 C86 124 104 123 118 125 C104 126 86 129 77 136 Z" fill="#DCC9A8" transform="translate(-84 0)"/><path d="M123 128 C135 130 137 136 130 139 C126 140 121 140 118 139 C124 136 126 132 123 128 Z" fill="#665339" opacity=".22" transform="translate(-84 0)"/><path d="M73 129 C86 124 104 123 118 125 C104 126 86 129 77 136 Z" fill="#DCC9A8"/><path d="M123 128 C135 130 137 136 130 139 C126 140 121 140 118 139 C124 136 126 132 123 128 Z" fill="#665339" opacity=".22"/><path d="M73 129 C86 124 104 123 118 125 C104 126 86 129 77 136 Z" fill="#DCC9A8" transform="translate(84 0)"/><path d="M123 128 C135 130 137 136 130 139 C126 140 121 140 118 139 C124 136 126 132 123 128 Z" fill="#665339" opacity=".22" transform="translate(84 0)"/></g>
+          </g>
+          <path d="M68 122 C82 116 119 116 133 123 C143 127 141 137 131 141 C118 146 104 141 92 143 C78 146 63 142 60 134 C57 129 61 125 68 122 Z" fill="none" stroke="#241B13" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+        <g class="tier">
+          <g clip-path="url(#wisp-t3)">
+            <path d="M78 138 C90 133 112 133 123 139 C131 143 129 152 120 155 C110 159 99 155 91 157 C81 160 70 155 68 149 C66 144 71 141 78 138 Z" fill="#C4AE89"/>
+            <g class="swirl s3"><path d="M82 144 C92 140 104 140 112 142 C102 143 91 145 85 150 Z" fill="#DCC9A8" transform="translate(-68 0)"/><path d="M115 145 C124 147 126 152 119 155 C115 156 111 155 109 154 C114 152 116 149 115 145 Z" fill="#665339" opacity=".22" transform="translate(-68 0)"/><path d="M82 144 C92 140 104 140 112 142 C102 143 91 145 85 150 Z" fill="#DCC9A8"/><path d="M115 145 C124 147 126 152 119 155 C115 156 111 155 109 154 C114 152 116 149 115 145 Z" fill="#665339" opacity=".22"/><path d="M82 144 C92 140 104 140 112 142 C102 143 91 145 85 150 Z" fill="#DCC9A8" transform="translate(68 0)"/><path d="M115 145 C124 147 126 152 119 155 C115 156 111 155 109 154 C114 152 116 149 115 145 Z" fill="#665339" opacity=".22" transform="translate(68 0)"/></g>
+          </g>
+          <path d="M78 138 C90 133 112 133 123 139 C131 143 129 152 120 155 C110 159 99 155 91 157 C81 160 70 155 68 149 C66 144 71 141 78 138 Z" fill="none" stroke="#241B13" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+        <g class="tier">
+          <g clip-path="url(#wisp-t4)">
+            <path d="M85 153 C94 149 108 149 116 154 C123 158 121 166 113 169 C105 172 97 169 90 170 C82 172 75 167 74 161 C73 157 79 155 85 153 Z" fill="#C4AE89"/>
+            <g class="swirl s4"><path d="M88 159 C95 156 103 156 108 158 C101 159 94 161 90 165 Z" fill="#DCC9A8" transform="translate(-54 0)"/><path d="M88 159 C95 156 103 156 108 158 C101 159 94 161 90 165 Z" fill="#DCC9A8"/><path d="M88 159 C95 156 103 156 108 158 C101 159 94 161 90 165 Z" fill="#DCC9A8" transform="translate(54 0)"/></g>
+          </g>
+          <path d="M85 153 C94 149 108 149 116 154 C123 158 121 166 113 169 C105 172 97 169 90 170 C82 172 75 167 74 161 C73 157 79 155 85 153 Z" fill="none" stroke="#241B13" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+        <g class="tier5">
+          <path d="M88 166 C96 173 95 184 83 191 C93 191 102 184 104 174 C105 169 100 164 93 164 Z" fill="#B49A70" stroke="#241B13" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M94 172 C97 179 94 185 88 188 C93 184 94 179 92 173 Z" fill="#D1B88D"/>
+        </g>
+        <g class="wind-orbit-front" fill="none" stroke="#F0D58F" stroke-width="2.8" stroke-linecap="round">
+          <path class="wind-gust outer" pathLength="112" d="M151 134 A51 10 0 0 1 49 134"/>
+          <path class="wind-gust inner" pathLength="73" d="M132 153 A32 7 0 0 1 68 153"/>
+        </g>
+      </g>
+      <use href="#wisp-cloud" fill="#2B2118" stroke="#2B2118" stroke-width="9" stroke-linejoin="round"/>
+      <use href="#wisp-cloud" fill="#F8F1E1"/>
+      <g>
+        <circle cx="139" cy="50" r="23" fill="#E7DAC3"/>
+        <circle cx="143" cy="38" r="13" fill="#D5C4A8"/>
+        <ellipse cx="146" cy="82" rx="20" ry="24" fill="#D0BC9B"/>
+        <ellipse cx="128" cy="106" rx="34" ry="17" fill="#C6B18E"/>
+        <ellipse cx="66" cy="108" rx="32" ry="15" fill="#D5C5A8"/>
+        <circle cx="40" cy="98" r="16" fill="#CCB997"/>
+        <circle cx="161" cy="101" r="14" fill="#C2AD89"/>
+        <ellipse cx="150" cy="67" rx="12" ry="18" fill="#B8A27D"/>
+        <circle cx="151" cy="81" r="15" fill="#A48D69"/>
+        <ellipse cx="141" cy="105" rx="22" ry="13" fill="#99825F"/>
+        <ellipse cx="91" cy="112" rx="37" ry="10" fill="#AC9571"/>
+        <circle cx="30" cy="104" r="10" fill="#A7906D"/>
+        <circle cx="169" cy="107" r="8" fill="#937C5A"/>
+        <ellipse cx="149" cy="103" rx="12" ry="8" fill="#877150"/>
+        <ellipse cx="110" cy="114" rx="27" ry="7" fill="#8E7856"/>
+        <circle cx="57" cy="110" r="9" fill="#927C5A"/>
+        <circle cx="41" cy="106" r="7" fill="#9A8360"/>
+        <circle cx="109" cy="59" r="20" fill="#E5D8C1"/>
+        <circle cx="78" cy="66" r="16" fill="#EDE1CC"/>
+        <circle cx="127" cy="89" r="16" fill="#D1BD9C"/>
+        <circle cx="76" cy="89" r="18" fill="#CDB996"/>
+        <circle cx="62" cy="98" r="12" fill="#DFD0B5"/>
+        <circle cx="130" cy="58" r="11" fill="#EDE1CC"/>
+        <circle cx="78" cy="49" r="13" fill="#FFFBF2"/>
+        <circle cx="98" cy="37" r="15" fill="#FFFDF7"/>
+        <circle cx="118" cy="33" r="14" fill="#FFFBF2"/>
+        <circle cx="63" cy="67" r="13" fill="#FFFDF7"/>
+        <circle cx="94" cy="59" r="14" fill="#FFF9EE"/>
+        <circle cx="139" cy="42" r="9" fill="#F2E6CF"/>
+        <circle cx="84" cy="80" r="17" fill="#FFFDF7"/>
+        <circle cx="116" cy="80" r="17" fill="#FFFDF7"/>
+        <ellipse cx="100" cy="86" rx="26" ry="15" fill="#FFFDF7"/>
+      </g>
+      <g class="face-idle">
+        <ellipse cx="87" cy="78" rx="4.5" ry="5.5" fill="#2B2118"/><ellipse cx="113" cy="78" rx="4.5" ry="5.5" fill="#2B2118"/>
+        <circle cx="88.5" cy="76" r="1.6" fill="#fff"/><circle cx="114.5" cy="76" r="1.6" fill="#fff"/>
+        <path d="M95 88q5 4 10 0" fill="none" stroke="#2B2118" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</template>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -90,12 +240,150 @@ $("form").onsubmit = async e => {
   } finally { $("submit").disabled = false; $("submit").textContent = label; }
 };
 
-function list(el, rows, label, remove) {
-  el.replaceChildren(...rows.map(r => {
-    const li = document.createElement("li"), b = document.createElement("button");
-    b.textContent = "Remove"; b.className = "danger"; b.onclick = async () => { await remove(r); load(); };
-    li.append(r[label], b); return li;
-  }));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ICON_TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 12h10l1-12M10 11v5M14 11v5"/></svg>';
+
+// ── Removal toast: slides in from the left, gold bar drains right→left over 5s, slides out to the left.
+const TOAST_MS = 5000, TOAST_OUT_MS = 300;
+function toast(text) {
+  const stack = $("toasts");
+  const before = new Map([...stack.children].map(el => [el, el.getBoundingClientRect().top]));
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = `<div class="toast-card" role="status"><span class="toast-icon" aria-hidden="true">${ICON_TRASH}</span><span class="toast-text"></span><span class="toast-bar" aria-hidden="true"></span></div>`;
+  el.querySelector(".toast-text").textContent = text;
+  stack.append(el); // newest sits at the bottom; older toasts above get pushed up
+  if (!reduceMotion) {
+    for (const [old, top] of before) {
+      const dy = top - old.getBoundingClientRect().top;
+      if (dy) old.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+  }
+  setTimeout(() => {
+    el.classList.add("leaving");
+    setTimeout(() => el.remove(), reduceMotion ? 0 : TOAST_OUT_MS);
+  }, TOAST_MS);
+}
+
+// ── Shared list helpers
+const freshSites = new Set(), freshFiles = new Set();
+let siteRows = [], fileRows = [], siteQuery = "", fileQuery = "";
+function highlight(text, q) {
+  const span = document.createElement("span");
+  const i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  if (i < 0) { span.textContent = text; return span; }
+  const mark = document.createElement("mark");
+  mark.className = "hit"; mark.textContent = text.slice(i, i + q.length);
+  span.append(text.slice(0, i), mark, text.slice(i + q.length));
+  return span;
+}
+const monogram = d => (d.replace(/^www\./, "")[0] || "?").toUpperCase();
+const fileExt = n => (/\.([a-z0-9]+)$/i.exec(n || "")?.[1] || "file").toUpperCase();
+const fmtDate = d => { const t = new Date(d); return isNaN(t) ? "" : t.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
+function removeButton(label) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn-ghost"; b.title = "Remove"; b.setAttribute("aria-label", label);
+  b.innerHTML = ICON_TRASH + "<span>Remove</span>";
+  return b;
+}
+function noMatch(el, q, total, render) {
+  el.hidden = !(total > 0 && q);
+  if (el.hidden) return;
+  el.replaceChildren(`Nothing matches “${q}”. `);
+  const clear = document.createElement("button");
+  clear.type = "button"; clear.className = "link-btn"; clear.textContent = "Clear search";
+  clear.onclick = () => render("");
+  el.append(clear);
+}
+
+function siteRow(r, q) {
+  const li = document.createElement("li");
+  li.dataset.id = r.id;
+  if (freshSites.delete(r.id)) li.classList.add("is-new");
+  const main = document.createElement("div"), text = document.createElement("div"), tile = document.createElement("span");
+  const name = document.createElement("span"), meta = document.createElement("span");
+  main.className = "item-main"; tile.className = "tile"; text.className = "item-text"; name.className = "item-name"; meta.className = "item-meta";
+  tile.setAttribute("aria-hidden", "true"); tile.textContent = monogram(r.domain);
+  name.append(highlight(r.domain, q)); meta.textContent = "Includes subdomains";
+  text.append(name, meta); main.append(tile, text);
+  const btn = removeButton("Remove " + r.domain);
+  btn.onclick = () => removeSite(r, li, btn);
+  li.append(main, btn);
+  return li;
+}
+function renderSites() {
+  if (!siteRows.length && siteQuery) { siteQuery = ""; $("siteSearch").value = ""; }
+  const q = siteQuery.trim(), low = q.toLowerCase();
+  const rows = low ? siteRows.filter(r => r.domain.toLowerCase().includes(low)) : siteRows;
+  $("sites").replaceChildren(...rows.map(r => siteRow(r, q)));
+  $("siteTools").hidden = siteRows.length === 0;
+  $("sitesEmpty").hidden = siteRows.length > 0;
+  noMatch($("siteNoMatch"), siteRows.length && !rows.length ? q : "", siteRows.length, v => { $("siteSearch").value = v; siteQuery = v; renderSites(); });
+  $("siteCount").textContent = q ? `${rows.length} of ${siteRows.length}` : `${siteRows.length} blocked`;
+}
+async function removeSite(r, li, btn) {
+  btn.disabled = true; li.classList.add("removing");
+  const minDelay = reduceMotion ? Promise.resolve() : wait(260);
+  try {
+    ok(await sb.from("blocked_sites").delete().eq("id", r.id));
+    await minDelay;
+    siteRows = siteRows.filter(x => x.id !== r.id);
+    toast(`Removed ${r.domain}`);
+    renderSites();
+  } catch { load(); }
+}
+
+function fileRow(m, q) {
+  const li = document.createElement("li");
+  li.dataset.id = m.id;
+  if (freshFiles.delete(m.id)) li.classList.add("is-new");
+  const main = document.createElement("div"), text = document.createElement("div"), tile = document.createElement("span");
+  const name = document.createElement("span"), meta = document.createElement("span");
+  main.className = "item-main"; tile.className = "tile tile-ext"; text.className = "item-text"; name.className = "item-name"; meta.className = "item-meta";
+  tile.setAttribute("aria-hidden", "true"); tile.textContent = fileExt(m.name);
+  name.append(highlight(m.name, q));
+  meta.textContent = m.created_at ? "Added " + fmtDate(m.created_at) : "Study material";
+  text.append(name, meta); main.append(tile, text);
+  const btn = removeButton("Remove " + m.name);
+  btn.onclick = () => removeFile(m, li, btn);
+  // One instructions box under each study file.
+  const box = document.createElement("textarea"), save = document.createElement("button"), wrap = document.createElement("div");
+  wrap.className = "own";
+  box.value = m.instructions || ""; box.maxLength = 1000; box.rows = 2;
+  box.placeholder = "Instructions for this file only"; box.setAttribute("aria-label", "Instructions for " + m.name);
+  save.type = "button"; save.className = "btn-soft"; save.textContent = "Save";
+  save.onclick = async () => { ok(await sb.from("materials").update({ instructions: box.value.trim() }).eq("id", m.id)); m.instructions = box.value.trim(); say("Instructions saved."); };
+  wrap.append(box, save);
+  li.append(main, btn, wrap);
+  return li;
+}
+function renderFiles() {
+  if (!fileRows.length && fileQuery) { fileQuery = ""; $("fileSearch").value = ""; }
+  const q = fileQuery.trim(), low = q.toLowerCase();
+  const rows = low ? fileRows.filter(r => r.name.toLowerCase().includes(low)) : fileRows;
+  $("files").replaceChildren(...rows.map(r => fileRow(r, q)));
+  $("fileTools").hidden = fileRows.length === 0;
+  $("filesEmpty").hidden = fileRows.length > 0;
+  noMatch($("fileNoMatch"), fileRows.length && !rows.length ? q : "", fileRows.length, v => { $("fileSearch").value = v; fileQuery = v; renderFiles(); });
+  $("fileCount").textContent = q ? `${rows.length} of ${fileRows.length}` : `${fileRows.length} ${fileRows.length === 1 ? "file" : "files"}`;
+  // Keep the flashcard file picker in sync with every material (not just the filtered ones).
+  const chosen = $("deck").value;
+  $("deck").replaceChildren(...fileRows.map(m => new Option(m.name, m.id)));
+  if (fileRows.some(m => m.id === chosen)) $("deck").value = chosen;
+  if (!fileRows.some(m => m.id === shown)) closeDeck();
+}
+async function removeFile(m, li, btn) {
+  btn.disabled = true; li.classList.add("removing");
+  const minDelay = reduceMotion ? Promise.resolve() : wait(260);
+  try {
+    ok(await sb.storage.from("materials").remove([m.path]));
+    ok(await sb.from("materials").delete().eq("id", m.id));
+    await minDelay;
+    fileRows = fileRows.filter(x => x.id !== m.id);
+    toast(`Removed ${m.name}`);
+    renderFiles();
+  } catch { load(); }
 }
 async function saveSettings(change, done) {
   const user_id = (await sb.auth.getSession()).data.session.user.id;
@@ -111,28 +399,11 @@ async function load() {
   const files = ok(await sb.from("materials").select().order("created_at"));
   if (seq !== loadSeq) return;
   $("repeat").checked = !!saved?.repeat_wrong; $("custom").value = saved?.instructions ?? "";
-  list($("sites"), sites, "domain",
-    async r => ok(await sb.from("blocked_sites").delete().eq("id", r.id)));
-  list($("files"), files, "name", async r => {
-    ok(await sb.storage.from("materials").remove([r.path])); ok(await sb.from("materials").delete().eq("id", r.id)); });
-  decorate(files);
+  siteRows = sites; fileRows = files;
+  renderSites(); renderFiles();
 }
-// One instructions box under each study file, plus the flashcard file picker.
-function decorate(files) {
-  [...$("files").children].forEach(li => li.querySelector(".own")?.remove());
-  files.forEach((m, i) => {
-    const box = document.createElement("textarea"), save = document.createElement("button"), wrap = document.createElement("div");
-    box.value = m.instructions || ""; box.maxLength = 1000; box.rows = 2;
-    box.placeholder = "Instructions for this file only"; box.setAttribute("aria-label", "Instructions for " + m.name);
-    save.textContent = "Save";
-    save.onclick = async () => { ok(await sb.from("materials").update({ instructions: box.value.trim() }).eq("id", m.id)); m.instructions = box.value.trim(); say("Instructions saved."); };
-    wrap.className = "own"; wrap.append(box, save); $("files").children[i].append(wrap);
-  });
-  const chosen = $("deck").value;
-  $("deck").replaceChildren(...files.map(m => new Option(m.name, m.id)));
-  if (files.some(m => m.id === chosen)) $("deck").value = chosen;
-  if (!files.some(m => m.id === shown)) closeDeck();
-}
+$("siteSearch").addEventListener("input", e => { siteQuery = e.target.value; renderSites(); });
+$("fileSearch").addEventListener("input", e => { fileQuery = e.target.value; renderFiles(); });
 let cards = [], at = 0, back = false, shown = "";
 function closeDeck() { cards = []; shown = ""; $("card").hidden = $("nav").hidden = true; }
 function draw() {
@@ -162,19 +433,68 @@ function show(session) {
   $("app").hidden = !inside; $("auth").hidden = inside;
   if (inside) setTimeout(load);
 }
-$("out").onclick = async () => { await sb.auth.signOut({ scope: "local" }); $("form").reset(); setMode("in"); };
+$("out").onclick = async () => {
+  await sb.auth.signOut({ scope: "local" }); $("form").reset();
+  siteQuery = fileQuery = ""; $("siteSearch").value = $("fileSearch").value = ""; $("toasts").replaceChildren();
+  siteRows = []; fileRows = []; closeDeck(); setMode("in");
+};
+function parseSite(v) {
+  if (!v) return "";
+  try { const d = new URL(v.includes("://") ? v : "https://" + v).hostname.replace(/^www\./, "").toLowerCase(); return d.includes(".") ? d : ""; } catch { return ""; }
+}
+function checkSite() {
+  const valid = !!parseSite($("site").value.trim());
+  $("blockBtn").disabled = !valid;
+  if (valid) { $("siteErr").hidden = true; $("site").removeAttribute("aria-invalid"); }
+}
+$("site").addEventListener("input", checkSite);
 $("siteForm").onsubmit = async e => {
   e.preventDefault();
-  let d; try { const v = $("site").value.trim(); d = new URL(v.includes("://") ? v : "https://" + v).hostname.replace(/^www\./, ""); } catch {}
-  if (!d || !d.includes(".")) return say("Enter a website like youtube.com.", true);
-  say(); ok(await sb.from("blocked_sites").insert({ domain: d })); $("site").value = ""; load();
+  const d = parseSite($("site").value.trim());
+  if (!d) {
+    $("siteErr").textContent = "Enter a website like youtube.com."; $("siteErr").hidden = false;
+    $("site").setAttribute("aria-invalid", "true"); $("site").focus();
+    return;
+  }
+  const btn = $("blockBtn"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Blocking…"; say();
+  try {
+    const { data: row, error } = await sb.from("blocked_sites").insert({ domain: d }).select().single();
+    if (error) throw error;
+    if (row?.id) freshSites.add(row.id);
+    $("site").value = ""; checkSite();
+    await load();
+  } catch (err) {
+    $("siteErr").textContent = err?.code === "23505" ? `${d} is already blocked.` : (err?.message || "Couldn’t block that site.");
+    $("siteErr").hidden = false; $("site").setAttribute("aria-invalid", "true");
+  } finally { btn.textContent = label; btn.disabled = !parseSite($("site").value.trim()); }
 };
 $("file").onchange = async () => {
   const f = $("file").files[0]; if (!f) return;
   const { data } = await sb.auth.getUser(), path = data.user.id + "/" + crypto.randomUUID();
-  say("Uploading…"); ok(await sb.storage.from("materials").upload(path, f));
-  ok(await sb.from("materials").insert({ name: f.name, path })); $("file").value = ""; say("Uploaded."); load();
+  say("Uploading…");
+  try {
+    ok(await sb.storage.from("materials").upload(path, f));
+    const { data: row, error } = await sb.from("materials").insert({ name: f.name, path }).select().single();
+    if (error) throw error;
+    if (row?.id) freshFiles.add(row.id);
+    say("Uploaded.");
+  } catch { $("file").value = ""; return; }
+  $("file").value = ""; await load();
 };
+// Mount the storm-wisp mascot into each empty state (ids are prefixed so the clones don't collide).
+document.querySelectorAll("[data-mascot]").forEach((host, i) => {
+  const frag = $("wispTpl").content.cloneNode(true), ids = new Map();
+  frag.querySelectorAll("[id]").forEach(n => { const old = n.id; n.id = `wisp${i}-${old}`; ids.set(old, n.id); });
+  frag.querySelectorAll("*").forEach(n => {
+    for (const a of [...n.attributes]) {
+      const v = a.value;
+      if (v.startsWith("url(#") && ids.has(v.slice(5, -1))) a.value = `url(#${ids.get(v.slice(5, -1))})`;
+      else if (v.startsWith("#") && ids.has(v.slice(1))) a.value = `#${ids.get(v.slice(1))}`;
+    }
+  });
+  host.append(frag);
+});
 setMode(recovering ? "reset" : "in");
 sb.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") { recovering = true; setMode("reset"); }
