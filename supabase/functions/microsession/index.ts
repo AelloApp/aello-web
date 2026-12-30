@@ -12,6 +12,8 @@ async function generate(uid: string, instructions: string) {
   if (!mats.length) throw new Error("Upload study material in the Aello web app first.");
   const m = mats[Math.floor(Math.random() * mats.length)];
   if (!m.path.startsWith(uid + "/")) throw new Error("Invalid file path");
+  instructions = [instructions && "General: " + instructions, m.instructions && "For this file (wins over general): " + m.instructions]
+    .filter(Boolean).join("\n");
   const bytes = new Uint8Array(await check(await db.storage.from("materials").download(m.path))!.arrayBuffer());
   const name = m.name.toLowerCase();
   const source = name.endsWith(".pdf")

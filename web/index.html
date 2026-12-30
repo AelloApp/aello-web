@@ -27,6 +27,10 @@
     <label for="custom">Custom instructions for your questions</label>
     <textarea id="custom" rows="3" maxlength="1000" placeholder="Only quiz me on lists 21 to 25"></textarea>
     <button id="saveCustom">Save instructions</button></section>
+  <section class="card"><h2>Flashcards</h2>
+    <div class="row"><select id="deck" aria-label="Study material"></select><button id="study">Study</button><button id="fresh">New cards</button></div>
+    <button id="card" class="flashcard" hidden></button>
+    <div class="row center" id="nav" hidden><button id="prev">Previous</button><span id="count"></span><button id="nextCard">Next</button></div></section>
   <section class="card"><h2>Study materials</h2><p class="sub">PDF, DOCX or TXT, up to 10 MB.</p><input id="file" type="file" accept=".pdf,.docx,.txt" aria-label="Upload study material"><ul id="files"></ul></section>
   <p style="text-align:center"><a href="privacy.html" style="color:#C9A85C">Privacy policy</a></p>
 </main>
@@ -106,7 +110,47 @@ async function load() {
     async r => ok(await sb.from("blocked_sites").delete().eq("id", r.id)));
   list($("files"), ok(await sb.from("materials").select().order("created_at")), "name", async r => {
     ok(await sb.storage.from("materials").remove([r.path])); ok(await sb.from("materials").delete().eq("id", r.id)); });
+  decorate((await sb.from("materials").select().order("created_at")).data);
 }
+// One instructions box under each study file, plus the flashcard file picker.
+function decorate(files) {
+  files.forEach((m, i) => {
+    const box = document.createElement("textarea"), save = document.createElement("button"), wrap = document.createElement("div");
+    box.value = m.instructions || ""; box.maxLength = 1000; box.rows = 2;
+    box.placeholder = "Instructions for this file only"; box.setAttribute("aria-label", "Instructions for " + m.name);
+    save.textContent = "Save";
+    save.onclick = async () => { ok(await sb.from("materials").update({ instructions: box.value.trim() }).eq("id", m.id)); m.instructions = box.value.trim(); say("Instructions saved."); };
+    wrap.className = "own"; wrap.append(box, save); $("files").children[i].append(wrap);
+  });
+  const chosen = $("deck").value;
+  $("deck").replaceChildren(...files.map(m => new Option(m.name, m.id)));
+  if (files.some(m => m.id === chosen)) $("deck").value = chosen;
+  if (!files.some(m => m.id === shown)) closeDeck();
+}
+let cards = [], at = 0, back = false, shown = "";
+function closeDeck() { cards = []; shown = ""; $("card").hidden = $("nav").hidden = true; }
+function draw() {
+  $("card").textContent = back ? cards[at].back : cards[at].front;
+  $("card").classList.toggle("back", back);
+  $("count").textContent = `${at + 1} of ${cards.length}`;
+  $("card").hidden = $("nav").hidden = false;
+}
+const step = d => { at = (at + d + cards.length) % cards.length; back = false; draw(); };
+async function deal(fresh) {
+  const material_id = $("deck").value;
+  if (!material_id) return say("Upload study material first.", true);
+  $("study").disabled = $("fresh").disabled = true; say("Preparing flashcards…");
+  const { data, error } = await sb.functions.invoke("flashcards", { body: { material_id, fresh } });
+  $("study").disabled = $("fresh").disabled = false;
+  if (error) return say((await error.context?.json?.().catch(() => null))?.error || error.message, true);
+  cards = data.cards.sort(() => Math.random() - .5); at = 0; back = false; shown = material_id; say(); draw();
+}
+$("study").onclick = () => deal(false);
+$("fresh").onclick = () => deal(true);
+$("deck").onchange = closeDeck;
+$("card").onclick = () => { back = !back; draw(); };
+$("prev").onclick = () => step(-1);
+$("nextCard").onclick = () => step(1);
 function show(session) {
   const inside = !!session && !recovering;
   $("app").hidden = !inside; $("auth").hidden = inside;

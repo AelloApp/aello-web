@@ -36,3 +36,9 @@ input.switch::before{content:"";position:absolute;top:2px;left:2px;width:18px;he
 input.switch:checked{background:#C9A85C}
 input.switch:checked::before{translate:20px 0;background:#0E0E0E}
 textarea{font:inherit;width:100%;padding:.65rem .8rem;background:#0E0E0E;color:inherit;border:1px solid #C9A85C66;border-radius:12px;resize:vertical;margin-bottom:.5rem}
+select{font:inherit;flex:1;min-width:0;padding:.55rem;background:#0E0E0E;color:inherit;border:1px solid #C9A85C66;border-radius:12px}
+.flashcard{display:block;width:100%;min-height:11rem;margin:1rem 0 .5rem;font-size:1.3rem;color:#EDE6D6}
+.flashcard.back{border-color:#E2C47A;color:#E2C47A}
+.flashcard:hover:not(:disabled){color:#0E0E0E}
+.center{justify-content:center;align-items:center}
+#files li{flex-wrap:wrap}.own{display:flex;gap:.6rem;width:100%;align-items:center}.own textarea{margin:0;font-size:1rem}

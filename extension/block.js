@@ -42,7 +42,7 @@ async function next() {
       await saving;
       await load();
     }
-    if (!started) { started = true; if (queue.length < 5) topUp(); }
+    if (!started) { started = true; if (queue.length <= 8) topUp(); }
     const q = queue.shift();
     if (!q) throw new Error("No new questions yet. Try again.");
     const p = document.createElement("p"); p.textContent = q.question;
@@ -71,7 +71,7 @@ function answer(q, choice, opts) {
   if (correct < 3) {
     saving.catch(() => {});
     offerNext();
-    if (queue.length <= 2) topUp();
+    if (queue.length <= 8) topUp();
   } else saving.then(unlocked => unlocked || offerNext(), fail);
 }
 function fail(e) {
