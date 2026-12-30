@@ -17,6 +17,8 @@ input{font:inherit;width:100%;padding:.65rem .8rem;background:#0E0E0E;color:inhe
 button,#file::file-selector-button{font:inherit;cursor:pointer;padding:.55rem 1rem;background:#181713;color:#E2C47A;border:1px solid #C9A85C88;border-radius:12px;transition:background-color .2s,color .2s,transform .15s}
 button:hover:not(:disabled),#file::file-selector-button:hover{background:#E2C47A;color:#0E0E0E;transform:scale(1.03)}
 button:disabled{opacity:.6;cursor:wait}
+.danger{border-color:#F09A9A;color:#F09A9A}
+.danger:hover:not(:disabled){background:#F4C7C7;border-color:#F4C7C7;color:#0E0E0E}
 button:focus-visible,input:focus-visible{outline:2px solid #E2C47A;outline-offset:2px}
 .tabs button{border:0;background:none}
 .tabs button[aria-selected=true]{background:#2A2517}

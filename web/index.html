@@ -93,7 +93,7 @@ $("form").onsubmit = async e => {
 function list(el, rows, label, remove) {
   el.replaceChildren(...rows.map(r => {
     const li = document.createElement("li"), b = document.createElement("button");
-    b.textContent = "Remove"; b.onclick = async () => { await remove(r); load(); };
+    b.textContent = "Remove"; b.className = "danger"; b.onclick = async () => { await remove(r); load(); };
     li.append(r[label], b); return li;
   }));
 }
