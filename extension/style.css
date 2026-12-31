@@ -16,3 +16,13 @@ input.switch{appearance:none;flex:none;width:44px;height:24px;margin:0;padding:0
 input.switch::before{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#E2C47A;transition:translate .2s}
 input.switch:checked{background:#C9A85C}
 input.switch:checked::before{translate:20px 0;background:#0E0E0E}
+body.chatting>:not(#chat){display:none!important}
+#chat .about{color:#B8AF9C;border-bottom:1px solid #C9A85C44;padding-bottom:.75rem}
+#chat .log{display:flex;flex-direction:column;gap:.6rem;padding-bottom:5rem}
+.bubble{max-width:85%;padding:.6rem .9rem;border-radius:14px;background:#181713;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.you{align-self:flex-end;background:#C9A85C;color:#0E0E0E}
+.bubble.warn{border:1px solid #E87A7A;color:#F09A9A}
+.bubble img{display:block;width:100%;border-radius:10px;margin-top:.5rem}
+.bubble small{display:block;margin-top:.4rem;color:#B8AF9C}
+#chat .bar{position:fixed;bottom:0;left:50%;translate:-50% 0;width:min(34rem,100% - 2rem);display:flex;gap:.6rem;padding:.75rem 0;background:#0E0E0E}
+#chat .bar input{flex:1;border-radius:12px}

@@ -1,4 +1,5 @@
 import { authed } from "./api.js";
+import { openExplain } from "./explain.js";
 const $ = id => document.getElementById(id), fn = body => authed("/functions/v1/microsession", body);
 const button = (text, onclick) => Object.assign(document.createElement("button"), { textContent: text, onclick, style: "display:block;width:100%;text-align:left" });
 const params = new URLSearchParams(location.search), target = params.get("u");
@@ -35,7 +36,7 @@ function load() {
 const topUp = () => load().catch(() => {}); // a failure is shown later, if the questions run out
 
 async function next() {
-  $("start").hidden = true; $("next").hidden = true;
+  $("start").hidden = true; $("next").hidden = $("explainBtn").hidden = $("finish").hidden = true;
   try {
     if (!queue.length) {
       $("quiz").hidden = true; $("msg").textContent = "Loading questions…";
@@ -58,14 +59,14 @@ function answer(q, choice, opts) {
   flash(opts[choice], right ? "right" : "wrong");
   if (!right) flash(opts[q.answer], "right");
   $("msg").textContent = right ? "Correct." : `Not quite. Answer: ${opts[q.answer].textContent}.`;
+  $("explainBtn").onclick = () => openExplain(q, choice);
+  $("explainBtn").hidden = false;
   const offerNext = () => { $("next").hidden = false; };
   // Saves run one after another so two quick answers cannot overwrite each other's count.
   saving = saving.then(() => fn({ action: "answer", id: q.id, choice })).then(async r => {
     if (!r.unlocked) return false;
     await chrome.runtime.sendMessage("unlock");
-    await wait(UNLOCK_HOLD);
-    if (/^https?:/.test(target)) location.replace(target); // came from a blocked site: go back to it
-    else await closeTab();
+    $("finish").hidden = false; // the tab stays open so the answer can still be explained
     return true;
   });
   if (correct < 3) {
@@ -80,6 +81,8 @@ function fail(e) {
   $("msg").textContent = e.message; $("start").hidden = false; $("start").textContent = "Try again";
 }
 $("close").onclick = closeTab;
+// Came from a blocked site: go back to it. Otherwise close the tab.
+$("finish").onclick = () => /^https?:/.test(target) ? location.replace(target) : closeTab();
 $("start").onclick = next;
 $("next").onclick = next;
 if (params.has("start")) next(); else topUp(); // fetch early so Start responds at once
